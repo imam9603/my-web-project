@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f2f5;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 15px;
+  color: #1c1e21;
+}
+
+.form-wrapper {
+  background: white;
+  max-width: 396px;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1), 0 8px 16px rgba(0,0,0,.1);
+  padding: 20px 16px 24px;
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  background: #1877f2;
+  color: white;
+  border-radius: 50%;
+  font-size: 36px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.header p {
+  color: #606770;
+  font-size: 15px;
+}
+
+/* Progress */
+.progress-container {
+  position: relative;
+  height: 4px;
+  background: #e4e6ea;
+  border-radius: 2px;
+  margin: 24px 0 32px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 16.666%;
+  background: #1877f2;
+  transition: width 0.4s ease;
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.step {
+  width: 8px;
+  height: 8px;
+  background: #e4e6ea;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.step.active {
+  background: #1877f2;
+}
+
+/* Slides */
+.slide {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.slide h3 {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.slide p {
+  color: #606770;
+  font-size: 15px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+  background: #fff;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #1877f2;
+  box-shadow: 0 0 0 2px #e7f3ff;
+}
+
+.date-group {
+  display: flex;
+  gap: 8px;
+}
+
+.date-group select {
+  flex: 1;
+}
+
+.radio-group {
+  text-align: left;
+  margin: 16px 0;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.radio-group input {
+  margin-right: 12px;
+  accent-color: #1877f2;
+}
+
+/* OTP */
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.otp-digit {
+  width: 52px;
+  height: 58px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+}
+
+.otp-digit:focus {
+  border-color: #1877f2;
+  box-shadow: 0 0 0 3px #e7f3ff;
+}
+
+.otp-footer {
+  margin: 16px 0;
+}
+
+#resendBtn {
+  background: none;
+  border: none;
+  color: #1877f2;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:not(.next-btn) {
+  background: #e4e6ea;
+  color: #1c1e21;
+  flex: 1;
+}
+
+.next-btn, #submitBtn {
+  background: #1877f2;
+  color: white;
+  flex: 2;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #dddfe2;
+  font-size: 14px;
+  color: #606770;
+}
+
+.footer a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Error */
+.error { border-color: #ea2f2f !important; }
+.error-msg { color: #ea2f2f; font-size: 13px; margin-top: 6px; display: block; text-align: left; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .date-group { flex-direction: column; }
+  .btn-group { flex-direction: column; }
+  button { width: 100%; }
+}
